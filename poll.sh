@@ -1,0 +1,1 @@
+for i in $(seq 1 110); do s=$(curl -s "https://www.kaggle.com/api/v1/kernels/status?userName=lam2001&kernelSlug=$1"); echo "$s" | grep -qE '"(complete|error|cancel)' && { echo "$s"; exit; }; sleep 10; done; echo "timeout $s"
